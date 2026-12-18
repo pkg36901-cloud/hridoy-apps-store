@@ -7,48 +7,86 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: #090a12;
-      color: #f8fafc;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 23, 68, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(213, 0, 249, 0.20), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(255, 193, 7, 0.12), transparent 45%),
+        #07040a;
+      color: #fff7fa;
       padding-bottom: 95px;
+      min-height: 100vh;
     }
     header {
       padding: 16px;
-      background: #0f1221;
-      border-bottom: 1px solid #1e243b;
+      background: linear-gradient(90deg, rgba(28, 7, 20, 0.95), rgba(45, 8, 28, 0.95));
+      border-bottom: 1px solid rgba(255, 45, 117, 0.35);
+      box-shadow: 0 6px 28px rgba(255, 23, 68, 0.18);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+    .brand {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #ff2a5f, #ff7eb3, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(255, 42, 95, 0.35);
+    }
     .admin-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     input, button {
-      border-radius: 10px;
-      border: 1px solid #28304d;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 64, 129, 0.35);
       padding: 9px 12px;
       font-size: 13px;
     }
     input {
-      background: #14192d;
-      color: #fff;
+      background: rgba(24, 7, 17, 0.9);
+      color: #fff7fa;
+      outline: none;
+    }
+    input:focus {
+      border-color: #ff2a85;
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.35);
     }
     button, a.btn-link {
       cursor: pointer;
       color: #fff;
       border: none;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:active, a.btn-link:active {
+      transform: scale(0.97);
     }
     .btn-grad {
-      background: linear-gradient(90deg, #6d28d9, #2563eb);
+      background: linear-gradient(135deg, #ff1e56, #d500f9, #ff9100);
+      box-shadow: 0 4px 18px rgba(255, 30, 86, 0.45);
     }
-    .btn-green { background: #16a34a; }
-    .btn-red { background: #b91c1c; }
-    .btn-dark { background: #1c2238; border: 1px solid #2e385c; }
+    .btn-red {
+      background: linear-gradient(135deg, #d50000, #ff1744);
+      box-shadow: 0 3px 12px rgba(255, 23, 68, 0.35);
+    }
+    .btn-dark {
+      background: rgba(38, 10, 26, 0.9);
+      border: 1px solid rgba(255, 82, 146, 0.4);
+    }
 
     .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
-    .section-title { font-size: 18px; font-weight: 700; margin: 18px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 20px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ff9ec4;
+      text-shadow: 0 0 14px rgba(255, 64, 129, 0.25);
+    }
 
     .grid {
       display: grid;
@@ -60,84 +98,74 @@
     }
 
     .card {
-      background: #121626;
-      border: 1px solid #1f2640;
-      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(29, 8, 22, 0.95), rgba(16, 5, 14, 0.98));
+      border: 1px solid rgba(255, 56, 120, 0.28);
+      border-radius: 16px;
       padding: 16px 12px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .logo-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
       color: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      box-shadow: 0 6px 18px rgba(255, 36, 102, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
-    .app-name { font-size: 14px; font-weight: 700; color: #f8fafc; word-break: break-word; }
-    .app-cat { font-size: 11px; color: #94a3b8; }
+    .app-name { font-size: 14px; font-weight: 800; color: #ffffff; word-break: break-word; }
+    .app-cat { font-size: 11px; color: #ff85b3; font-weight: 600; }
     .card-actions { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
-    .full-btn { width: 100%; padding: 8px; font-size: 12px; display: inline-block; border-radius: 9px; text-align: center; }
+    .full-btn { width: 100%; padding: 8px; font-size: 12px; display: inline-block; border-radius: 10px; text-align: center; }
 
     .panel {
-      background: #121626;
-      border: 1px solid #242d4d;
-      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(35, 9, 27, 0.95), rgba(19, 6, 17, 0.98));
+      border: 1px solid rgba(255, 64, 129, 0.45);
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: 0 8px 26px rgba(213, 0, 249, 0.16);
     }
     .support-box {
-      margin-top: 22px;
-      background: #121626;
-      border: 1px solid #1f2640;
-      border-radius: 14px;
-      padding: 16px;
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(42, 9, 29, 0.95), rgba(22, 6, 19, 0.98));
+      border: 1px solid rgba(255, 56, 120, 0.45);
+      border-radius: 16px;
+      padding: 18px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(255, 23, 68, 0.22);
     }
-    .support-btn {
-      background: #16a34a;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .floating-wa {
-      position: fixed;
-      right: 16px;
-      bottom: 74px;
-      background: #16a34a;
-      color: #fff;
-      padding: 11px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.4);
-      z-index: 60;
+    .wa-number {
+      font-size: 17px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff3d7f, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .hidden { display: none !important; }
 
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: #0d101d;
-      border-top: 1px solid #1d243b;
+      background: rgba(16, 4, 13, 0.96);
+      border-top: 1px solid rgba(255, 56, 120, 0.32);
+      box-shadow: 0 -6px 24px rgba(255, 23, 68, 0.16);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 0;
@@ -145,7 +173,7 @@
     }
     .nav-item {
       background: transparent;
-      color: #94a3b8;
+      color: #d488a8;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -153,26 +181,28 @@
       font-size: 11px;
       padding: 4px;
     }
-    .nav-item.active { color: #fff; font-weight: 700; }
+    .nav-item.active {
+      color: #ff4d8d;
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(255, 77, 141, 0.5);
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">HRIDOY APPS STORE</div>
     <div id="loginBox" class="admin-controls">
-      <a class="btn-link support-btn" href="https://wa.me/8801611093651?text=%E0%A6%B9%E0%A6%BE%E0%A6%87%2C%20HRIDOY%20APPS%20STORE%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <input type="password" id="pinInput" placeholder="Admin PIN" maxlength="12" autocomplete="off" style="width:105px;" />
       <button class="btn-grad" onclick="unlockAdmin()">Admin</button>
     </div>
     <div id="logoutBox" class="admin-controls hidden">
-      <a class="btn-link support-btn" href="https://wa.me/8801611093651" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <button class="btn-dark" onclick="logoutAdmin()">🔒 Admin Logout</button>
     </div>
   </header>
 
   <div class="container">
     <div id="adminPanel" class="panel hidden">
-      <div style="font-weight:700; font-size:15px;">⚡ Quick Add App</div>
+      <div style="font-weight:800; font-size:15px; color:#ff85b3;">⚡ Quick Add App</div>
       <input type="text" id="quickName" placeholder="অ্যাপের নাম লিখুন (যেমন: MX Player)" />
       <input type="file" id="quickFile" />
       <button class="btn-grad" onclick="quickAddApp()">+ Add to My Apps</button>
@@ -189,17 +219,10 @@
     <div id="myAppsGrid" class="grid"></div>
 
     <div class="support-box">
-      <div style="font-weight:700; font-size:15px;">কোনো সমস্যা হলে সরাসরি WhatsApp-এ নক করুন</div>
-      <div style="font-size:12px; color:#94a3b8;">Support Number: 01611093651</div>
-      <a class="btn-link support-btn" href="https://wa.me/8801611093651?text=%E0%A6%B9%E0%A6%BE%E0%A6%87%2C%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%B0%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%B8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%B9%E0%A7%9F%E0%A7%87%E0%A6%9B%E0%A7%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
-        💬 WhatsApp-এ নক করুন
-      </a>
+      <div style="font-weight:800; font-size:15px; color:#fff5f8;">যেকোনো সমস্যার জন্য WhatsApp এ মেসেজ করুন</div>
+      <div class="wa-number">WhatsApp: 01611093651</div>
     </div>
   </div>
-
-  <a class="btn-link floating-wa" href="https://wa.me/8801611093651?text=%E0%A6%B9%E0%A6%BE%E0%A6%87%2C%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
-    💬 WhatsApp
-  </a>
 
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="scrollToSection('top', this)">🏠<span>Home</span></button>
@@ -209,7 +232,10 @@
   </nav>
 
   <script>
-    // সব ব্রাউজার ও WebView-তে কাজ করার মতো হ্যাশ ফাংশন (বর্তমান পিন: 1234)
+    const WHATSAPP_NUMBER = "01611093651";
+    const MY_APPS_KEY = "hridoy_my_apps_v2";
+    let isAdmin = false;
+
     function simplePinHash(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
@@ -220,20 +246,18 @@
     }
 
     const ADMIN_PIN_HASH = simplePinHash("1234");
-    const MY_APPS_KEY = "hridoy_my_apps_v2";
-    let isAdmin = false;
 
     const popularApps = [
-      { name: "WhatsApp", cat: "Communication", badge: "W", color: "#16a34a", url: "https://play.google.com/store/apps/details?id=com.whatsapp" },
-      { name: "Facebook", cat: "Social Media", badge: "f", color: "#2563eb", url: "https://play.google.com/store/apps/details?id=com.facebook.katana" },
-      { name: "Messenger", cat: "Communication", badge: "💬", color: "#0284c7", url: "https://play.google.com/store/apps/details?id=com.facebook.orca" },
-      { name: "Instagram", cat: "Social Media", badge: "📷", color: "#db2777", url: "https://play.google.com/store/apps/details?id=com.instagram.android" },
-      { name: "YouTube", cat: "Video Player", badge: "▶", color: "#dc2626", url: "https://play.google.com/store/apps/details?id=com.google.android.youtube" },
-      { name: "TikTok", cat: "Entertainment", badge: "♪", color: "#111827", url: "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" },
-      { name: "Telegram", cat: "Communication", badge: "✈", color: "#0ea5e9", url: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
-      { name: "Free Fire", cat: "Action Game", badge: "🎮", color: "#ea580c", url: "https://play.google.com/store/apps/details?id=com.dts.freefireth" },
-      { name: "CapCut", cat: "Video Editor", badge: "✂", color: "#4f46e5", url: "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" },
-      { name: "bKash", cat: "Finance & Payment", badge: "৳", color: "#e11d48", url: "https://play.google.com/store/apps/details?id=com.bKash.customerapp" }
+      { name: "WhatsApp", cat: "Communication", badge: "W", color: "linear-gradient(135deg, #ff1744, #d500f9)", url: "https://play.google.com/store/apps/details?id=com.whatsapp" },
+      { name: "Facebook", cat: "Social Media", badge: "f", color: "linear-gradient(135deg, #ff2a5f, #7b1fa2)", url: "https://play.google.com/store/apps/details?id=com.facebook.katana" },
+      { name: "Messenger", cat: "Communication", badge: "💬", color: "linear-gradient(135deg, #e040fb, #ff1744)", url: "https://play.google.com/store/apps/details?id=com.facebook.orca" },
+      { name: "Instagram", cat: "Social Media", badge: "📷", color: "linear-gradient(135deg, #ff9100, #ff1744, #d500f9)", url: "https://play.google.com/store/apps/details?id=com.instagram.android" },
+      { name: "YouTube", cat: "Video Player", badge: "▶", color: "linear-gradient(135deg, #ff003c, #ff6d00)", url: "https://play.google.com/store/apps/details?id=com.google.android.youtube" },
+      { name: "TikTok", cat: "Entertainment", badge: "♪", color: "linear-gradient(135deg, #00e5ff, #ff1744)", url: "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" },
+      { name: "Telegram", cat: "Communication", badge: "✈", color: "linear-gradient(135deg, #ff4081, #651fff)", url: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
+      { name: "Free Fire", cat: "Action Game", badge: "🎮", color: "linear-gradient(135deg, #ff6d00, #ff1744)", url: "https://play.google.com/store/apps/details?id=com.dts.freefireth" },
+      { name: "CapCut", cat: "Video Editor", badge: "✂", color: "linear-gradient(135deg, #d500f9, #ff1744)", url: "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" },
+      { name: "bKash", cat: "Finance & Payment", badge: "৳", color: "linear-gradient(135deg, #ff1744, #ff80ab)", url: "https://play.google.com/store/apps/details?id=com.bKash.customerapp" }
     ];
 
     function getMyApps() {
@@ -310,7 +334,7 @@
         name,
         cat: file ? "App File" : "App",
         badge: name.charAt(0).toUpperCase(),
-        color: "#7c3aed",
+        color: "linear-gradient(135deg, #ff1e56, #d500f9)",
         url: searchUrl
       });
 
@@ -331,8 +355,6 @@
       const safeCat = escapeHtml(app.cat);
       const safeBadge = escapeHtml(app.badge);
       const safeUrl = escapeHtml(app.url);
-      const waText = encodeURIComponent(`${app.name}: ${app.url}`);
-      const waUrl = `https://wa.me/?text=${waText}`;
 
       return `
         <div class="card">
@@ -341,7 +363,6 @@
           <div class="app-cat">${safeCat}</div>
           <div class="card-actions">
             <a class="btn-grad btn-link full-btn" href="${safeUrl}" target="_blank" rel="noopener noreferrer">↓ Install</a>
-            <a class="btn-green btn-link full-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp শেয়ার</a>
             ${isCustom && isAdmin ? `<button class="btn-red full-btn" onclick="deleteMyApp(${app.id})">মুছুন</button>` : ""}
           </div>
         </div>
@@ -379,26 +400,7 @@
       document.getElementById("popularGrid")?.scrollIntoView({ behavior: "smooth" });
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(window.location.search);
-      const sharedText = params.get("text") || params.get("url") || params.get("title");
-      if (sharedText) {
-        const apps = getMyApps();
-        const cleanName = sharedText.split("\n")[0].slice(0, 40).trim();
-        if (cleanName) {
-          apps.unshift({
-            id: Date.now(),
-            name: cleanName,
-            cat: "Shared",
-            badge: "↗",
-            color: "#059669",
-            url: sharedText.startsWith("http") ? sharedText : `https://play.google.com/store/search?q=${encodeURIComponent(cleanName)}&c=apps`
-          });
-          saveMyApps(apps);
-        }
-      }
-      renderAll(false);
-    });
+    renderAll(false);
   </script>
 </body>
- </html>
+</html>
