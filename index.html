@@ -1,325 +1,404 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HRIDOY APPS STORE</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#050711;color:white;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#0c1020;border-bottom:1px solid #252d48}
-.logo{font-size:27px;font-weight:bold;color:#18dfff;text-align:center}
-.logo span{color:#b52cff}
-.tag{text-align:center;color:#aaa;font-size:12px;margin-top:6px}
-.search{display:flex;align-items:center;gap:8px;margin:20px 15px;background:#171d2d;border:1px solid #343d56;border-radius:30px;padding:13px 18px}
-.search input{background:none;border:0;outline:none;color:white;width:100%;font-size:15px}
-nav{display:flex;gap:10px;overflow-x:auto;padding:5px 15px 18px}
-nav button{white-space:nowrap;background:#171d2d;color:white;border:1px solid #303b55;padding:12px 18px;border-radius:22px;cursor:pointer}
-nav button.active{background:linear-gradient(100deg,#a900ff,#087dff);border:0}
-.banner{margin:8px 15px 22px;padding:28px 20px;border-radius:20px;background:linear-gradient(120deg,#16004c,#073b83,#080d22);border:1px solid #632bdb}
-.banner h1{font-size:29px;line-height:1.2}
-.banner h1 span{color:#16dcff}
-.banner p{color:#d3d7ee;margin-top:12px}
-.section{padding:10px 15px 20px}
-.heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.heading{font-size:21px;margin-bottom:0}
-.admin-btn{padding:8px 14px;border-radius:18px;border:1px solid #343d56;background:#171d2d;color:#18dfff;font-size:12px;font-weight:bold;cursor:pointer}
-.admin-btn.logout{color:#ff9f43;border-color:#5c3d20}
-.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#111827;border:1px solid #273249;border-radius:17px;padding:16px 10px;text-align:center;min-width:0}
-.appicon{width:66px;height:66px;border-radius:17px;margin:auto auto 12px;display:grid;place-items:center;font-size:34px;background:#202c48}
-.card h3{font-size:15px;margin-bottom:6px;word-break:break-word}
-.card p{font-size:12px;color:#aeb8ce;min-height:15px;word-break:break-word}
-.download{display:block;margin-top:14px;padding:10px 5px;border-radius:22px;background:linear-gradient(100deg,#b000ff,#087dff);color:white;text-decoration:none;font-size:13px;font-weight:bold;border:0;width:100%;cursor:pointer}
-.share-btn{margin-top:8px;width:100%;padding:8px;border-radius:18px;border:1px solid #303b55;background:#171d2d;color:#18dfff;font-size:12px;font-weight:bold;cursor:pointer}
-.delete-btn{margin-top:6px;width:100%;padding:6px;border-radius:18px;border:0;background:transparent;color:#ff6b6b;font-size:11px;cursor:pointer}
-.publish-box{text-align:left;padding:16px;margin-bottom:16px}
-.publish-box h3{margin-bottom:10px;color:#18dfff}
-.publish-box input{width:100%;padding:11px 12px;margin-bottom:9px;border-radius:10px;border:1px solid #303b55;background:#0b1020;color:#fff;font-size:14px;outline:none}
-.publish-box input:focus{border-color:#18dfff}
-.empty{color:#d3d7ee;text-align:center;padding:25px 15px;grid-column:1/-1;background:#111827;border:1px dashed #343d56;border-radius:17px}
-.play-btn{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:22px;background:linear-gradient(100deg,#00c853,#009624);color:white;text-decoration:none;font-size:14px;font-weight:bold}
-footer{padding:25px;text-align:center;color:#8590a8;font-size:12px;border-top:1px solid #222b40;margin-top:20px}
-.bottom{position:sticky;bottom:0;background:#0d1220;border-top:1px solid #30374b;display:flex;justify-content:space-around;padding:13px 4px}
-.bottom a{color:#c4cbe0;text-decoration:none;font-size:12px;text-align:center}
-.bottom span{display:block;font-size:20px;margin-bottom:4px}
-@media(min-width:650px){.apps{grid-template-columns:repeat(4,1fr)}main{max-width:1000px;margin:auto}.banner{padding:45px}.banner h1{font-size:40px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HRIDOY APPS STORE</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #090a12;
+      color: #f8fafc;
+      padding-bottom: 95px;
+    }
+    header {
+      padding: 16px;
+      background: #0f1221;
+      border-bottom: 1px solid #1e243b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+    .admin-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    input, button {
+      border-radius: 10px;
+      border: 1px solid #28304d;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    input {
+      background: #14192d;
+      color: #fff;
+    }
+    button, a.btn-link {
+      cursor: pointer;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-grad {
+      background: linear-gradient(90deg, #6d28d9, #2563eb);
+    }
+    .btn-green { background: #16a34a; }
+    .btn-red { background: #b91c1c; }
+    .btn-dark { background: #1c2238; border: 1px solid #2e385c; }
+
+    .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+    .section-title { font-size: 18px; font-weight: 700; margin: 18px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .card {
+      background: #121626;
+      border: 1px solid #1f2640;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .app-name { font-size: 14px; font-weight: 700; color: #f8fafc; word-break: break-word; }
+    .app-cat { font-size: 11px; color: #94a3b8; }
+    .card-actions { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .full-btn { width: 100%; padding: 8px; font-size: 12px; display: inline-block; border-radius: 9px; text-align: center; }
+
+    .panel {
+      background: #121626;
+      border: 1px solid #242d4d;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .support-box {
+      margin-top: 22px;
+      background: #121626;
+      border: 1px solid #1f2640;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .support-btn {
+      background: #16a34a;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .floating-wa {
+      position: fixed;
+      right: 16px;
+      bottom: 74px;
+      background: #16a34a;
+      color: #fff;
+      padding: 11px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.4);
+      z-index: 60;
+    }
+    .hidden { display: none !important; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #0d101d;
+      border-top: 1px solid #1d243b;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 0;
+      z-index: 50;
+    }
+    .nav-item {
+      background: transparent;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      padding: 4px;
+    }
+    .nav-item.active { color: #fff; font-weight: 700; }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="brand">HRIDOY APPS STORE</div>
+    <div id="loginBox" class="admin-controls">
+      <a class="btn-link support-btn" href="https://wa.me/8801611093651?text=%E0%A6%B9%E0%A6%BE%E0%A6%87%2C%20HRIDOY%20APPS%20STORE%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <input type="password" id="pinInput" placeholder="Admin PIN" maxlength="12" autocomplete="off" style="width:105px;" />
+      <button class="btn-grad" onclick="unlockAdmin()">Admin</button>
+    </div>
+    <div id="logoutBox" class="admin-controls hidden">
+      <a class="btn-link support-btn" href="https://wa.me/8801611093651" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <button class="btn-dark" onclick="logoutAdmin()">🔒 Admin Logout</button>
+    </div>
+  </header>
 
-<header>
- <div class="logo">HRIDOY <span>APPS STORE</span></div>
- <div class="tag">DOWNLOAD • ENJOY • BE HAPPY</div>
-</header>
+  <div class="container">
+    <div id="adminPanel" class="panel hidden">
+      <div style="font-weight:700; font-size:15px;">⚡ Quick Add App</div>
+      <input type="text" id="quickName" placeholder="অ্যাপের নাম লিখুন (যেমন: MX Player)" />
+      <input type="file" id="quickFile" />
+      <button class="btn-grad" onclick="quickAddApp()">+ Add to My Apps</button>
+    </div>
 
-<div class="search">
- <span>🔍</span>
- <input id="search" type="search" placeholder="Search apps & games..." oninput="filterApps()">
-</div>
+    <div class="section-title">
+      <span>🔥 Popular Apps</span>
+    </div>
+    <div id="popularGrid" class="grid"></div>
 
-<nav>
- <button class="active" onclick="showCategory('All',this)">🏠 For You</button>
- <button onclick="showCategory('Apps',this)">📱 Apps</button>
- <button onclick="showCategory('Games',this)">🎮 Games</button>
- <button onclick="showCategory('Tools',this)">🛠 Tools</button>
- <button onclick="showCategory('My Apps',this)">⭐ My Apps</button>
-</nav>
+    <div class="section-title">
+      <span>⭐ My Apps</span>
+    </div>
+    <div id="myAppsGrid" class="grid"></div>
 
-<main>
-<section class="banner">
- <h1>HRIDOY<br><span>APPS STORE</span></h1>
- <p>Your Ultimate App Store<br>Find Your Favourite Apps & Games</p>
-</section>
-
-<section class="section">
- <div class="heading-row">
-  <h2 class="heading">🔥 Popular Apps</h2>
- </div>
- <div class="apps" id="appList"></div>
-</section>
-
-<section class="section" id="myApps">
- <div class="heading-row">
-  <h2 class="heading">⭐ My Apps</h2>
-  <button id="adminToggleBtn" class="admin-btn" onclick="handleAdminButton()">🔐 Admin Login</button>
- </div>
-
- <!-- শুধু অ্যাডমিন লগইন করলে এই ফর্মটি দেখা যাবে -->
- <div class="card publish-box" id="adminPublishBox" style="display:none">
-  <h3>🚀 Publish Your App (Admin Only)</h3>
-  <input id="myAppName" type="text" placeholder="App Name (যেমন: Hridoy Notes)">
-  <input id="myAppDesc" type="text" placeholder="Short description & version (যেমন: v1.0 • Utility App)">
-  <input id="myAppIcon" type="text" placeholder="Emoji Icon (যেমন: 📱 বা 🚀, খালি রাখলে 📦 হবে)">
-  <input id="myAppUrl" type="url" placeholder="APK Download Link (https://... .apk)">
-  <button onclick="addMyApp()" class="download">+ Publish App</button>
- </div>
-
- <div class="apps" id="myAppsList"></div>
-</section>
-</main>
-
-<footer>
- <p>© 2026 HRIDOY APPS STORE</p>
- <p style="margin-top:7px">Made with ❤️ by HRIDOY</p>
- <p style="margin-top:7px">Third-party apps belong to their respective developers.</p>
-</footer>
-
-<div class="bottom">
- <a href="#" onclick="showCategory('All', document.querySelector('nav button'))"><span>🏠</span>Home</a>
- <a href="#appList" onclick="showCategory('Apps', document.querySelectorAll('nav button')[1])"><span>▦</span>Apps</a>
- <a href="#appList" onclick="showCategory('Games', document.querySelectorAll('nav button')[2])"><span>🎮</span>Games</a>
- <a href="#myApps" onclick="showCategory('My Apps', document.querySelectorAll('nav button')[4])"><span>⭐</span>My Apps</a>
-</div>
-
-<script>
-// আপনার অ্যাডমিন PIN (চাইলে পরিবর্তন করতে পারেন)
-const ADMIN_PIN = "1234";
-const ADMIN_SESSION_KEY = "hridoy_admin_logged_in_v1";
-
-function isAdminLoggedIn() {
- return sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
-}
-
-function updateAdminUI() {
- const loggedIn = isAdminLoggedIn();
- const box = document.getElementById("adminPublishBox");
- const btn = document.getElementById("adminToggleBtn");
-
- if (box) box.style.display = loggedIn ? "block" : "none";
- if (btn) {
-  btn.textContent = loggedIn ? "🔓 Admin Logout" : "🔐 Admin Login";
-  btn.className = loggedIn ? "admin-btn logout" : "admin-btn";
- }
- renderMyApps();
-}
-
-function handleAdminButton() {
- if (isAdminLoggedIn()) {
-  sessionStorage.removeItem(ADMIN_SESSION_KEY);
-  updateAdminUI();
-  return;
- }
-
- const enteredPin = prompt("অ্যাডমিন PIN লিখুন:");
- if (enteredPin === null) return;
-
- if (enteredPin.trim() === ADMIN_PIN) {
-  sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
-  updateAdminUI();
-  alert("অ্যাডমিন লগইন সফল হয়েছে। এখন আপনি অ্যাপ ছাড়তে পারবেন।");
- } else {
-  alert("ভুল PIN! শুধু অ্যাডমিন অ্যাপ ছাড়তে পারবেন।");
- }
-}
-
-// ১. জনপ্রিয় অ্যাপের তালিকা
-const appsData = [
- { name: "WhatsApp", category: "Apps", desc: "Communication", icon: "🟢", link: "https://play.google.com/store/search?q=WhatsApp&c=apps" },
- { name: "Facebook", category: "Apps", desc: "Social Media", icon: "🔵", link: "https://play.google.com/store/search?q=Facebook&c=apps" },
- { name: "Messenger", category: "Apps", desc: "Communication", icon: "💬", link: "https://play.google.com/store/search?q=Messenger&c=apps" },
- { name: "Instagram", category: "Apps", desc: "Social Media", icon: "📸", link: "https://play.google.com/store/search?q=Instagram&c=apps" },
- { name: "YouTube", category: "Apps", desc: "Video Player", icon: "▶️", link: "https://play.google.com/store/search?q=YouTube&c=apps" },
- { name: "TikTok", category: "Apps", desc: "Entertainment", icon: "🎵", link: "https://play.google.com/store/search?q=TikTok&c=apps" },
- { name: "Telegram", category: "Apps", desc: "Communication", icon: "✈️", link: "https://play.google.com/store/search?q=Telegram&c=apps" },
- { name: "Free Fire", category: "Games", desc: "Action Game", icon: "🎮", link: "https://play.google.com/store/search?q=Free%20Fire&c=games" },
- { name: "CapCut", category: "Tools", desc: "Video Editor", icon: "✂️", link: "https://play.google.com/store/search?q=CapCut&c=apps" },
- { name: "bKash", category: "Tools", desc: "Finance & Payment", icon: "💸", link: "https://play.google.com/store/search?q=bKash&c=apps" }
-];
-
-let currentCategory = 'All';
-
-// ২. সার্চ ও ক্যাটাগরি ফিল্টার + Play Store অটো সার্চ
-function filterApps(){
- const q = document.getElementById('search').value.trim();
- const queryLower = q.toLowerCase();
- const listEl = document.getElementById('appList');
-
- const filtered = appsData.filter(app => {
-  const matchName = app.name.toLowerCase().includes(queryLower) || app.desc.toLowerCase().includes(queryLower);
-  const matchCategory = currentCategory === 'All' || currentCategory === 'My Apps' || app.category === currentCategory;
-  return matchName && matchCategory;
- });
-
- if(filtered.length === 0){
-  const searchCategory = currentCategory === 'Games' ? 'games' : 'apps';
-  const playUrl = `https://play.google.com/store/search?q=${encodeURIComponent(q || currentCategory)}&c=${searchCategory}`;
-  listEl.innerHTML = `
-   <div class="empty">
-    <p>আপনার লিস্টে "<b>${q || currentCategory}</b>" পাওয়া যায়নি!</p>
-    <p style="font-size:13px;color:#aeb8ce;margin-top:6px">সরাসরি Google Play Store থেকে খুঁজে ডাউনলোড করতে নিচে চাপ দিন:</p>
-    <a class="play-btn" href="${playUrl}" target="_blank" rel="noopener">🔍 Play Store-এ খুঁজুন</a>
-   </div>
-  `;
-  return;
- }
-
- listEl.innerHTML = filtered.map(app => `
-  <div class="card">
-   <div class="appicon">${app.icon}</div>
-   <h3>${app.name}</h3>
-   <p>${app.desc}</p>
-   <a class="download" href="${app.link}" target="_blank" rel="noopener">↓ Install</a>
+    <div class="support-box">
+      <div style="font-weight:700; font-size:15px;">কোনো সমস্যা হলে সরাসরি WhatsApp-এ নক করুন</div>
+      <div style="font-size:12px; color:#94a3b8;">Support Number: 01611093651</div>
+      <a class="btn-link support-btn" href="https://wa.me/8801611093651?text=%E0%A6%B9%E0%A6%BE%E0%A6%87%2C%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%B0%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%B8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A6%BE%20%E0%A6%B9%E0%A7%9F%E0%A7%87%E0%A6%9B%E0%A7%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
+        💬 WhatsApp-এ নক করুন
+      </a>
+    </div>
   </div>
- `).join('');
-}
 
-function showCategory(category, button){
- currentCategory = category;
- document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
- if(button) button.classList.add('active');
- filterApps();
- if(category === 'My Apps'){
-  document.getElementById('myApps').scrollIntoView({behavior:'smooth'});
- }
-}
+  <a class="btn-link floating-wa" href="https://wa.me/8801611093651?text=%E0%A6%B9%E0%A6%BE%E0%A6%87%2C%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
+    💬 WhatsApp
+  </a>
 
-// ৩. My Apps (শুধু অ্যাডমিন অ্যাপ ছাড়তে ও ডিলিট করতে পারবেন)
-const STORAGE_KEY = "hridoy_my_published_apps_v1";
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="scrollToSection('top', this)">🏠<span>Home</span></button>
+    <button class="nav-item" onclick="scrollToSection('popularGrid', this)">⊞<span>Apps</span></button>
+    <button class="nav-item" onclick="filterGames(this)">🎮<span>Games</span></button>
+    <button class="nav-item" onclick="scrollToSection('myAppsGrid', this)">★<span>My Apps</span></button>
+  </nav>
 
-function getMyApps() {
- try {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
- } catch (e) {
-  return [];
- }
-}
+  <script>
+    // সব ব্রাউজার ও WebView-তে কাজ করার মতো হ্যাশ ফাংশন (বর্তমান পিন: 1234)
+    function simplePinHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
 
-function saveMyApps(apps) {
- localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
-}
+    const ADMIN_PIN_HASH = simplePinHash("1234");
+    const MY_APPS_KEY = "hridoy_my_apps_v2";
+    let isAdmin = false;
 
-function addMyApp() {
- if (!isAdminLoggedIn()) {
-  alert("শুধু অ্যাডমিন অ্যাপ ছাড়তে পারবেন!");
-  return;
- }
+    const popularApps = [
+      { name: "WhatsApp", cat: "Communication", badge: "W", color: "#16a34a", url: "https://play.google.com/store/apps/details?id=com.whatsapp" },
+      { name: "Facebook", cat: "Social Media", badge: "f", color: "#2563eb", url: "https://play.google.com/store/apps/details?id=com.facebook.katana" },
+      { name: "Messenger", cat: "Communication", badge: "💬", color: "#0284c7", url: "https://play.google.com/store/apps/details?id=com.facebook.orca" },
+      { name: "Instagram", cat: "Social Media", badge: "📷", color: "#db2777", url: "https://play.google.com/store/apps/details?id=com.instagram.android" },
+      { name: "YouTube", cat: "Video Player", badge: "▶", color: "#dc2626", url: "https://play.google.com/store/apps/details?id=com.google.android.youtube" },
+      { name: "TikTok", cat: "Entertainment", badge: "♪", color: "#111827", url: "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" },
+      { name: "Telegram", cat: "Communication", badge: "✈", color: "#0ea5e9", url: "https://play.google.com/store/apps/details?id=org.telegram.messenger" },
+      { name: "Free Fire", cat: "Action Game", badge: "🎮", color: "#ea580c", url: "https://play.google.com/store/apps/details?id=com.dts.freefireth" },
+      { name: "CapCut", cat: "Video Editor", badge: "✂", color: "#4f46e5", url: "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" },
+      { name: "bKash", cat: "Finance & Payment", badge: "৳", color: "#e11d48", url: "https://play.google.com/store/apps/details?id=com.bKash.customerapp" }
+    ];
 
- const name = document.getElementById("myAppName").value.trim();
- const desc = document.getElementById("myAppDesc").value.trim() || "My Own Application";
- const icon = document.getElementById("myAppIcon").value.trim() || "📦";
- const url = document.getElementById("myAppUrl").value.trim();
+    function getMyApps() {
+      try {
+        return JSON.parse(localStorage.getItem(MY_APPS_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
 
- if (!name) {
-  alert("আগে অ্যাপের নাম লিখুন!");
-  return;
- }
- if (!url || !url.startsWith("http")) {
-  alert("সঠিক APK বা ডাউনলোড লিংক (https://...) দিন!");
-  return;
- }
+    function saveMyApps(list) {
+      try {
+        localStorage.setItem(MY_APPS_KEY, JSON.stringify(list));
+      } catch (e) {
+        alert("স্টোরেজে সেভ করা যায়নি।");
+      }
+    }
 
- const apps = getMyApps();
- apps.unshift({
-  id: Date.now(),
-  name,
-  desc,
-  icon,
-  url
- });
- saveMyApps(apps);
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
- document.getElementById("myAppName").value = "";
- document.getElementById("myAppDesc").value = "";
- document.getElementById("myAppIcon").value = "";
- document.getElementById("myAppUrl").value = "";
+    function unlockAdmin() {
+      const pinInput = document.getElementById("pinInput");
+      const pin = pinInput.value.trim();
+      if (!pin) {
+        alert("PIN দিন!");
+        return;
+      }
+      if (simplePinHash(pin) === ADMIN_PIN_HASH) {
+        isAdmin = true;
+        pinInput.value = "";
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("logoutBox").classList.remove("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        renderAll();
+      } else {
+        alert("ভুল PIN!");
+      }
+    }
 
- renderMyApps();
-}
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("logoutBox").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+      document.getElementById("adminPanel").classList.add("hidden");
+      renderAll();
+    }
 
-function deleteMyApp(id) {
- if (!isAdminLoggedIn()) {
-  alert("শুধু অ্যাডমিন অ্যাপ মুছতে পারবেন!");
-  return;
- }
- const updated = getMyApps().filter(app => app.id !== id);
- saveMyApps(updated);
- renderMyApps();
-}
+    function quickAddApp() {
+      const nameInput = document.getElementById("quickName");
+      const fileInput = document.getElementById("quickFile");
+      const file = fileInput.files[0];
 
-function shareMyApp(name, url) {
- const shareText = `${name} অ্যাপটি ডাউনলোড করুন:\n${url}`;
- const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
- window.open(waUrl, "_blank", "noopener");
-}
+      let name = nameInput.value.trim();
+      if (!name && file) {
+        name = file.name.replace(/\.(apk|xapk|aab|zip)$/i, "");
+      }
+      if (!name) {
+        alert("অ্যাপের নাম দিন বা ফাইল সিলেক্ট করুন।");
+        return;
+      }
 
-function renderMyApps() {
- const container = document.getElementById("myAppsList");
- if (!container) return;
+      const searchUrl = `https://play.google.com/store/search?q=${encodeURIComponent(name)}&c=apps`;
+      const apps = getMyApps();
+      apps.unshift({
+        id: Date.now(),
+        name,
+        cat: file ? "App File" : "App",
+        badge: name.charAt(0).toUpperCase(),
+        color: "#7c3aed",
+        url: searchUrl
+      });
 
- const loggedIn = isAdminLoggedIn();
- const apps = getMyApps();
+      saveMyApps(apps);
+      nameInput.value = "";
+      fileInput.value = "";
+      renderAll();
+    }
 
- if (apps.length === 0) {
-  container.innerHTML = `
-   <div class="card" style="grid-column:1/-1">
-    <div class="appicon">📦</div>
-    <h3>My Own Applications</h3>
-    <p>${loggedIn ? "এখনো কোনো অ্যাপ ছাড়া হয়নি। ওপরে ফর্ম পূরণ করে প্রথম অ্যাপটি যুক্ত করুন।" : "অ্যাডমিনের প্রকাশিত অ্যাপগুলো এখানে দেখা যাবে।"}</p>
-   </div>
-  `;
-  return;
- }
+    function deleteMyApp(id) {
+      const apps = getMyApps().filter(a => a.id !== id);
+      saveMyApps(apps);
+      renderAll();
+    }
 
- container.innerHTML = apps.map(app => {
-  const safeName = app.name.replace(/'/g, "\\'");
-  const safeUrl = app.url.replace(/'/g, "\\'");
-  return `
-   <div class="card">
-    <div class="appicon">${app.icon}</div>
-    <h3>${app.name}</h3>
-    <p>${app.desc}</p>
-    <a class="download" href="${app.url}" target="_blank" rel="noopener">↓ Download APK</a>
-    <button onclick="shareMyApp('${safeName}', '${safeUrl}')" class="share-btn">📤 WhatsApp-এ শেয়ার</button>
-    ${loggedIn ? `<button onclick="deleteMyApp(${app.id})" class="delete-btn">🗑 মুছুন</button>` : ""}
-   </div>
-  `;
- }).join("");
-}
+    function renderCard(app, isCustom) {
+      const safeName = escapeHtml(app.name);
+      const safeCat = escapeHtml(app.cat);
+      const safeBadge = escapeHtml(app.badge);
+      const safeUrl = escapeHtml(app.url);
+      const waText = encodeURIComponent(`${app.name}: ${app.url}`);
+      const waUrl = `https://wa.me/?text=${waText}`;
 
-// পেজ লোড হলেই সব চালু হবে
-filterApps();
-updateAdminUI();
-</script>
+      return `
+        <div class="card">
+          <div class="logo-box" style="background:${app.color}">${safeBadge}</div>
+          <div class="app-name">${safeName}</div>
+          <div class="app-cat">${safeCat}</div>
+          <div class="card-actions">
+            <a class="btn-grad btn-link full-btn" href="${safeUrl}" target="_blank" rel="noopener noreferrer">↓ Install</a>
+            <a class="btn-green btn-link full-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp শেয়ার</a>
+            ${isCustom && isAdmin ? `<button class="btn-red full-btn" onclick="deleteMyApp(${app.id})">মুছুন</button>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll(onlyGames = false) {
+      const popList = onlyGames ? popularApps.filter(a => a.cat.toLowerCase().includes("game")) : popularApps;
+      document.getElementById("popularGrid").innerHTML = popList.map(a => renderCard(a, false)).join("");
+
+      const myList = getMyApps();
+      document.getElementById("myAppsGrid").innerHTML = myList.length
+        ? myList.map(a => renderCard(a, true)).join("")
+        : `<div class="card" style="grid-column: 1 / -1;"><div class="app-cat">এখনো কোনো অ্যাপ যুক্ত করা হয়নি।</div></div>`;
+    }
+
+    function setActiveNav(el) {
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (el) el.classList.add("active");
+    }
+
+    function scrollToSection(id, el) {
+      setActiveNav(el);
+      renderAll(false);
+      if (id === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function filterGames(el) {
+      setActiveNav(el);
+      renderAll(true);
+      document.getElementById("popularGrid")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const sharedText = params.get("text") || params.get("url") || params.get("title");
+      if (sharedText) {
+        const apps = getMyApps();
+        const cleanName = sharedText.split("\n")[0].slice(0, 40).trim();
+        if (cleanName) {
+          apps.unshift({
+            id: Date.now(),
+            name: cleanName,
+            cat: "Shared",
+            badge: "↗",
+            color: "#059669",
+            url: sharedText.startsWith("http") ? sharedText : `https://play.google.com/store/search?q=${encodeURIComponent(cleanName)}&c=apps`
+          });
+          saveMyApps(apps);
+        }
+      }
+      renderAll(false);
+    });
+  </script>
 </body>
  </html>
